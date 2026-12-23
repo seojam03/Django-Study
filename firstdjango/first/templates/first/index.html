@@ -1,15 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+{% extends 'first/base.html' %}
+{% load static %}
+{% block content %}
     <h1>{{ message }}</h1>
+
+    <img src="{% static 'first/cat.jpg' %}" alt="고양이" width="300" height="300">
+
     <p>The current time is: {{ current_time }}</p>
     <p>The current time is: {{ current_time|date:"Y년 m월 d일 H시 i분 s초" }}</p>
 
     <a href="{% url 'select' %}">시작하기!</a>
-</body>
-</html> 
+{% endblock %}

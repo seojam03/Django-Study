@@ -1,5 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'first/base.html' %}
+{% block content %}
+<p>수를 하나 입력해주세요.</p>
+<form method="post" action="{% url 'result' %}">
+    {% csrf_token %}
+    <input type="number" name="number">
+    <button type="submit">제출</button>
+</form>
+{% endblock %}
+
+<!-- <!DOCTYPE html>
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,4 +30,4 @@
         <a href="{% url 'result' %}"><button>Go to Result</button></a>
     </p>
 </body>
-</html>
+</html> -->

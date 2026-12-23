@@ -20,4 +20,5 @@ from django.contrib import admin
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('first/', include('first.urls')),
+    path('second/', include('second.urls')),
 ]
