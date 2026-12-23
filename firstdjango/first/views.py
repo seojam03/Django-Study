@@ -7,22 +7,28 @@ from datetime import datetime
 
 # Create your views here.
 def index(request):
-    template = loader.get_template('index.html')
     context = {
         'message': "Hello, world. You're at the first index.",
         'current_time': datetime.now(),
     }
-    return HttpResponse(template.render(context, request))
+    return render(request, 'index.html', context)
 
 
 def select(request):
-    message = "Hello, world. You're at the first select."
-    return HttpResponse(message)
+    context = {
+        'message': "Hello, world. You're at the first select.",
+        'number' : 365,
+    }
+    return render(request, 'select.html', context)
 
 
 def result(request):
-    message = "Hello, world. You're at the first result."
-    return HttpResponse(message)
+    template = loader.get_template('result.html')
+    context = {
+        'message': "Hello, world. You're at the first result.",
+        'numbers' : [1, 2, 3, 4, 5],
+    }
+    return HttpResponse(template.render(context, request))
 
 
 def self(request, param=None):
