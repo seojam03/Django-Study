@@ -39,6 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'first',
     'second',
+    'myself',
+    'search_restaurant',
 ]
 
 MIDDLEWARE = [

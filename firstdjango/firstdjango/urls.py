@@ -21,4 +21,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('first/', include('first.urls')),
     path('second/', include('second.urls')),
+    path('myself/', include('myself.urls')),
+    path('search_restaurant/', include('search_restaurant.urls')),
 ]
