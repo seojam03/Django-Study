@@ -1,5 +1,5 @@
 from django.http import HttpResponseRedirect
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from search_restaurant.models import Restaurant
 from django.core.paginator import Paginator
 from search_restaurant.forms import RestaurantForm
@@ -36,3 +36,20 @@ def create(request):
     form = RestaurantForm()
     
     return render(request, 'search_restaurant/create.html', {'form': form})
+
+def update(request, restaurant_id):
+    restaurant = get_object_or_404(Restaurant, id=restaurant_id) ## search_restaurant/update/2 이런 식으로 들어온다고 가정했을 때
+    # restaurant = Restaurant.objects.get(id=restaurant_id)
+
+    if request.method == 'POST' and 'id' in request.POST:
+        form = RestaurantForm(request.POST, instance=restaurant) ## instance=restaurant를 통해 기존 데이터를 가져와서 수정할 수 있도록 함(instance가 없으면 새로운 PK로 새로운 데이터로 들어감)
+        if form.is_valid():
+            form.save()
+            return HttpResponseRedirect('/search_restaurant/list/')
+    elif request.method == 'GET':
+        # restaurant = Restaurant.objects.get(id=restaurant_id) ## search_restaurant/update?id=2 이런 식으로 들어온다고 가정했을 때
+        form = RestaurantForm(instance=restaurant)
+        return render(request, 'search_restaurant/update.html', {'form': form})
+
+    return HttpResponseRedirect('/search_restaurant/list/')
+    
