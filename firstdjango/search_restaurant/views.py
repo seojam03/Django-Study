@@ -1,8 +1,8 @@
 from django.http import HttpResponseRedirect
 from django.shortcuts import render, get_object_or_404, redirect
-from search_restaurant.models import Restaurant
+from search_restaurant.models import Restaurant, Review
 from django.core.paginator import Paginator
-from search_restaurant.forms import RestaurantForm
+from search_restaurant.forms import RestaurantForm, ReviewForm
 from django.views.decorators.http import require_POST
 
 # Create your views here.
@@ -59,7 +59,8 @@ def update(request, restaurant_id):
 def detail(request, restaurant_id):
     restaurant = get_object_or_404(Restaurant, pk=restaurant_id)
     if request.method == 'GET':
-        return render(request, 'search_restaurant/detail.html', {'restaurant' : restaurant})
+        reviews = Review.objects.filter(restaurant_id=restaurant.id).all()
+        return render(request, 'search_restaurant/detail.html', {'restaurant' : restaurant, 'reviews' : reviews})
     return redirect('restaurant_list')
 
 
@@ -68,3 +69,35 @@ def delete(request, restaurant_id):
     restaurant = get_object_or_404(Restaurant, pk=restaurant_id)
     restaurant.delete()
     return redirect('restaurant_list')
+
+
+def review_create(request, restaurant_id):
+    if request.method == 'POST':
+        form = ReviewForm(request.POST)
+        if form.is_valid():
+            new_item = form.save()
+            return redirect('restaurant_detail', restaurant_id)
+
+    restaurant = get_object_or_404(Restaurant, pk=restaurant_id)
+    form = ReviewForm(initial={'restaurant' : restaurant})
+    return render(request, 'search_restaurant/review_create.html', {'form' : form, 'restaurant' : restaurant})
+
+
+def review_delete(request, restaurant_id, review_id):
+    review = get_object_or_404(Review, pk = review_id)
+    review.delete()
+
+    return redirect('restaurant_detail', restaurant_id)
+
+
+def review_list(request):
+    reviews = Review.objects.all().select_related('restaurant').order_by('-created_at')
+    paginator = Paginator(reviews, 10)
+
+    page = request.GET.get('page')
+    pages = paginator.get_page(page)
+
+    context = {
+        'reviews' : pages,
+    }
+    return render(request, 'search_restaurant/review_list.html', context)
