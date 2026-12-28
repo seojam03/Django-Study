@@ -1,8 +1,9 @@
 from django.http import HttpResponseRedirect
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from search_restaurant.models import Restaurant
 from django.core.paginator import Paginator
 from search_restaurant.forms import RestaurantForm
+from django.views.decorators.http import require_POST
 
 # Create your views here.
 def list(request):
@@ -37,6 +38,7 @@ def create(request):
     
     return render(request, 'search_restaurant/create.html', {'form': form})
 
+
 def update(request, restaurant_id):
     restaurant = get_object_or_404(Restaurant, id=restaurant_id) ## search_restaurant/update/2 이런 식으로 들어온다고 가정했을 때
     # restaurant = Restaurant.objects.get(id=restaurant_id)
@@ -52,4 +54,17 @@ def update(request, restaurant_id):
         return render(request, 'search_restaurant/update.html', {'form': form})
 
     return HttpResponseRedirect('/search_restaurant/list/')
-    
+
+
+def detail(request, restaurant_id):
+    restaurant = get_object_or_404(Restaurant, pk=restaurant_id)
+    if request.method == 'GET':
+        return render(request, 'search_restaurant/detail.html', {'restaurant' : restaurant})
+    return redirect('restaurant_list')
+
+
+@require_POST
+def delete(request, restaurant_id):
+    restaurant = get_object_or_404(Restaurant, pk=restaurant_id)
+    restaurant.delete()
+    return redirect('restaurant_list')
