@@ -1,6 +1,41 @@
 from django.forms.models import ModelForm
+from django import forms
+from search_restaurant.models import Restaurant, Review
 
-from search_restaurant.models import Restaurant
+REVIEW_POINT_CHOICES = (
+    ('1', 1),
+    ('2', 2),
+    ('3', 3),
+    ('4', 4),
+    ('5', 5),
+)
+
+
+class ReviewForm(ModelForm):
+    class Meta:
+        model = Review
+        fields = ['point', 'comment', 'restaurant']
+        labels = {
+            'point': '평점',
+            'comment': '코멘트',
+        }
+        help_texts = {
+            'point': '평점을 입력하세요.',
+            'comment': '코멘트를 입력하세요.',
+        }
+        error_messages = {
+            'point': {
+                'max_length': '포인트는 1~5 사이의 값으로 입력해주세요.',
+            },
+            'comment': {
+                'max_length': '코멘트는 50자 이하로 입력해주세요.',
+            },
+        }
+        widgets = {
+            'restaurant' : forms.HiddenInput(),
+            'point' : forms.Select(choices=REVIEW_POINT_CHOICES)
+        }
+
 
 class RestaurantForm(ModelForm):
     class Meta:
