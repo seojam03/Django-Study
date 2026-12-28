@@ -6,6 +6,9 @@ class Restaurant(models.Model):
     address = models.TextField()
     phone_number = models.CharField(max_length=20)
 
+    password = models.CharField(max_length=20, default=None, null=True)
+    image = models.CharField(max_length=500, default=None, null=True)
+
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
