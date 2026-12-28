@@ -4,10 +4,11 @@ from search_restaurant.models import Restaurant, Review
 from django.core.paginator import Paginator
 from search_restaurant.forms import RestaurantForm, ReviewForm
 from django.views.decorators.http import require_POST
+from django.db.models import Count, Avg
 
 # Create your views here.
 def list(request):
-    restaurants = Restaurant.objects.all()
+    restaurants = Restaurant.objects.all().annotate(reviews_count=Count('review')).annotate(average_point=Avg('review__point'))
     paginator = Paginator(restaurants, 10)  # Show 10 restaurants per page
 
     page = request.GET.get('page') ## search_restaurant/list?page=1
