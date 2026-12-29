@@ -10,8 +10,12 @@
                 <div class="card-body">
                     <h5 class="card-title">{{ restaurant.name }}</h5>
                     <h6 class="card-subtitle mb-2 text-muted">{{ restaurant.address }}</h6>
-                    <p class="card-text">리뷰 수: {{ restaurant.reviews_count }}개</p>
-                    <p class="card-text">평균 점수: {{ restaurant.average_point }}점</p>
+                    {% if restaurant.reviews_count == 0 %}
+                        <p class="card-text">리뷰가 없습니다.</p>
+                    {% else %}
+                        <p class="card-text">리뷰 수: {{ restaurant.reviews_count }}개</p>
+                        <p class="card-text">평균 점수: {{ restaurant.average_point }}점</p>
+                    {% endif %}
                     <p class="card-text">음식점 설명</p>
                     <a href="{% url 'restaurant_detail' restaurant.id %}" class="card-link">자세히 보기</a>
                     <a href="{% url 'restaurant_update' restaurant.id %}" class="card-link">수정하기</a>
