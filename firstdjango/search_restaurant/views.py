@@ -2,7 +2,7 @@ from django.http import HttpResponseRedirect
 from django.shortcuts import render, get_object_or_404, redirect
 from search_restaurant.models import Restaurant, Review
 from django.core.paginator import Paginator
-from search_restaurant.forms import RestaurantForm, ReviewForm, UpdateRestaurantForm
+from search_restaurant.forms import RestaurantForm, ReviewForm, RestaurantUpdateForm, RestaurantDeleteForm
 from django.views.decorators.http import require_POST
 from django.db.models import Count, Avg
 
@@ -37,7 +37,7 @@ def create(request):
         })
         if form.is_valid():
             form.save()
-        return HttpResponseRedirect('/search_restaurant/list/')
+        return HttpResponseRedirect('/search_restaurant/restaurant/list')
 
     form = RestaurantForm()
     return render(request, 'search_restaurant/create.html', {'form': form})
@@ -48,16 +48,15 @@ def update(request, restaurant_id):
     # restaurant = Restaurant.objects.get(id=restaurant_id)
 
     if request.method == 'POST' and 'id' in request.POST:
-        form = UpdateRestaurantForm(request.POST, instance=restaurant) ## instance=restaurant를 통해 기존 데이터를 가져와서 수정할 수 있도록 함(instance가 없으면 새로운 PK로 새로운 데이터로 들어감)
+        form = RestaurantUpdateForm(request.POST, instance=restaurant) ## instance=restaurant를 통해 기존 데이터를 가져와서 수정할 수 있도록 함(instance가 없으면 새로운 PK로 새로운 데이터로 들어감)
         if form.is_valid():
             form.save()
-            return HttpResponseRedirect('/search_restaurant/list/')
     elif request.method == 'GET':
         # restaurant = Restaurant.object.get(id=restaurant_id) ## search_restaurant/update?id=2 이런 식으로 들어온다고 가정했을 때
-        form = UpdateRestaurantForm(instance=restaurant)
+        form = RestaurantUpdateForm(instance=restaurant)
         return render(request, 'search_restaurant/update.html', {'form': form})
 
-    return HttpResponseRedirect('/search_restaurant/list/')
+    return HttpResponseRedirect('/search_restaurant/restaurant/list/')
 
 
 def detail(request, restaurant_id):
@@ -68,12 +67,17 @@ def detail(request, restaurant_id):
     return redirect('restaurant_list')
 
 
-@require_POST
 def delete(request, restaurant_id):
     restaurant = get_object_or_404(Restaurant, pk=restaurant_id)
-    restaurant.delete()
+    if request.method == 'POST':
+        form = RestaurantDeleteForm(request.POST, instance = restaurant)
+        if form.is_valid():
+            restaurant.delete()
+    elif request.method == 'GET':
+        form = RestaurantDeleteForm(instance = restaurant)
+        return render(request, 'search_restaurant/delete.html', {'form' : form})
     return redirect('restaurant_list')
-
+    
 
 def review_create(request, restaurant_id):
     if request.method == 'POST':

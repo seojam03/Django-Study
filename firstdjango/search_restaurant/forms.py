@@ -76,12 +76,26 @@ class RestaurantForm(ModelForm):
         }
 
 
-class UpdateRestaurantForm(RestaurantForm):
+class RestaurantUpdateForm(RestaurantForm):
     password = forms.CharField(label='게시물 비밀번호', widget=forms.PasswordInput())
 
     class Meta(RestaurantForm.Meta):
         model = Restaurant
         exclude = ['password']
+
+    def clean_password(self):
+        password = self.cleaned_data['password']
+        if password != self.instance.password:
+            raise forms.ValidationError('비밀번호가 일치하지 않습니다.')
+        return password
+
+
+class RestaurantDeleteForm(RestaurantForm):
+    password = forms.CharField(label='게시물 비밀번호', widget=forms.PasswordInput())
+
+    class Meta(RestaurantForm.Meta):
+        model = Restaurant
+        fields = []
 
     def clean_password(self):
         password = self.cleaned_data['password']
