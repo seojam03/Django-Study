@@ -28,7 +28,7 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "False") == "True"
 STATIC_ROOT = "/var/www/firstdjango/static"
 
 ALLOWED_HOSTS = ["jms-django.duckdns.org", "3.37.178.83", "localhost", "127.0.0.1"]
-
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 # Application definition
 
