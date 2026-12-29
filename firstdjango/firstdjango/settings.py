@@ -27,7 +27,7 @@ SECRET_KEY = 'django-insecure-@5r-alerrow+57cvx5#j%fn@#ib0!pms5_vo0tgcp2ivy#d74j
 DEBUG = os.environ.get("DJANGO_DEBUG", "False") == "True"
 STATIC_ROOT = "/var/www/firstdjango/static"
 
-ALLOWED_HOSTS = ["3.37.178.83", "localhost", "127.0.0.1"]
+ALLOWED_HOSTS = ["jms-django.duckdns.org", "3.37.178.83", "localhost", "127.0.0.1"]
 
 
 # Application definition
